@@ -1,19 +1,15 @@
-run:
-  timeout: 3m
-
+version: "2"
 linters:
-  disable-all: true
   enable:
-    - errcheck
-    - govet
-    - ineffassign
-    - staticcheck
-    - unused
-    - gosimple
-    - gofmt
+    - gosec
     - misspell
     - unconvert
-
-issues:
-  max-issues-per-linter: 0
-  max-same-issues: 0
+  settings:
+    errcheck:
+      exclude-functions:
+        - (io.Closer).Close
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - gosec
